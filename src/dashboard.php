@@ -31,6 +31,8 @@ $ordens = $pdo->query($sql)->fetchAll();
         <h2>TechOS | Lavínia Ramos</h2>
         <nav>
             <a href="dashboard.php">Dashboard</a>
+            <a href="listar_clientes.php">Clientes</a>
+            <a href="listar_equipamentos.php">Equipamentos</a>
             <a href="nova_os.php">+ Nova OS</a>
             <a href="logout.php">Sair</a>
         </nav>
@@ -51,9 +53,17 @@ $ordens = $pdo->query($sql)->fetchAll();
             </div>
         </div>
 
+        <div class="card" style="margin-bottom: 2rem; display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
+            <strong style="margin-right: 10px; color: var(--text-muted);">Acesso Rápido:</strong>
+            <a href="novo_cliente.php" class="btn">+ Cadastrar Cliente</a>
+            <a href="listar_clientes.php" class="btn" style="background-color: #334155;">Listar Clientes</a>
+            <a href="novo_equipamento.php" class="btn">+ Cadastrar Equipamento</a>
+            <a href="listar_equipamentos.php" class="btn" style="background-color: #334155;">Listar Equipamentos</a>
+            <a href="nova_os.php" class="btn">+ Abrir Nova OS</a>
+        </div>
+
         <div style="display: flex; justify-content: space-between; align-items: center;">
             <h2>Ordens de Serviço Recentes</h2>
-            <a href="nova_os.php" class="btn">+ Abrir Nova OS</a>
         </div>
 
         <table>
@@ -65,6 +75,7 @@ $ordens = $pdo->query($sql)->fetchAll();
                     <th>Problema Relatado</th>
                     <th>Status</th>
                     <th>Abertura</th>
+                    <th>Ações</th>
                 </tr>
             </thead>
             <tbody>
@@ -76,6 +87,9 @@ $ordens = $pdo->query($sql)->fetchAll();
                     <td><?= htmlspecialchars($os['descricao_problema']) ?></td>
                     <td><span class="badge badge-aberta"><?= htmlspecialchars($os['status']) ?></span></td>
                     <td><?= date('d/m/Y H:i', strtotime($os['data_abertura'])) ?></td>
+                    <td>
+                        <a href="editar_os.php?id=<?= $os['id'] ?>" class="btn" style="padding: 6px 12px; font-size: 0.85rem;">Editar / Laudo</a>
+                    </td>
                 </tr>
                 <?php endforeach; ?>
             </tbody>
