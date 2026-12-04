@@ -1,20 +1,11 @@
-# Sistema TechOS — Gestão de Ordens de Serviço
+# Sistema TechOS - Gestao de Ordens de Servico
 
-Projeto desenvolvido de forma individual e autónoma na Unidade Curricular de **Desenvolvimento de Sistemas** (200h / 40 Encontros), com o objetivo de construir e publicar um sistema completo de gestão de ordens de serviço.
+- Aluna: Lavinia Ramos
+- Turma: Tecnico em Desenvolvimento de Sistemas - SENAI Belo Jardim
+- Docente: Ryan Oliveira
 
-## Identificação
-* **Aluna:** Lavínia Ramos dos Santos Bezerra
-* **Instituição:** SENAI PE - Unidade Belo Jardim
-* **Curso:** Técnico em Desenvolvimento de Sistemas
-* **Docente Responsável:** Ryan Oliveira
-
-## Arquitetura do Sistema
-O sistema segue a arquitetura cliente-servidor em 3 camadas:
-1. **Frontend (Camada de Apresentação):** HTML5 semântico, CSS3 responsivo e JavaScript (ES6+) comunicando via requisições HTTP/JSON assíncronas.
-2. **Backend (Camada de Negócio / API REST):** PHP 8 (via XAMPP) / Node.js responsável pela validação das regras de negócio, autenticação JWT e controlo de acesso.
-3. **Banco de Dados (Camada de Persistência):** MySQL Server (porta 3306) para armazenamento relacional de utilizadores, clientes, equipamentos e ordens de serviço.
-
-## Estrutura do Repositório
-* `/docs` — Documentação técnica, diagramas, requisitos e scripts SQL.
-* `/src` — Código-fonte da aplicação estruturado em MVC.
-* `/tests` — Testes automatizados de integração.
+## Configuracao de Ambiente
+1. Clone o repositorio: git clone https://github.com/lavinia017/Techos-Lavinia-Ramos.git
+2. Copie o arquivo de exemplo: cp .env.example .env
+3. Configure as credenciais do MySQL (XAMPP) no arquivo .env.
+4. Importe o arquivo schema.sql no seu banco de dados.
